@@ -584,24 +584,33 @@ a {
   opacity: 0.8;
 }
 
-.cover-xs {
-  width: 36px;
-  height: 50px;
+.cover-xs,
+.cover-sm {
+  box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.18);
+  align-items: center;
+  justify-content: center;
   padding: 0;
 }
 
-.cover-xs .cover-title {
-  display: none;
+.cover-xs {
+  width: 38px;
+  height: 52px;
 }
 
 .cover-sm {
   width: 56px;
   height: 78px;
-  padding: 0.4rem;
 }
 
-.cover-sm .cover-title {
-  font-size: 0.55rem;
+.cover-initial {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.cover-sm .cover-initial {
+  font-size: 1.6rem;
 }
 
 .cover-md {
@@ -1067,10 +1076,24 @@ label.checkbox input {
 
 .loan-item {
   display: grid;
-  grid-template-columns: auto 1fr auto auto 170px;
+  grid-template-columns: auto 1fr 230px 90px 170px;
+  grid-template-areas: 'cover info dates status action';
   align-items: center;
   gap: 1.25rem;
   padding: 0.9rem 1.1rem;
+}
+
+.loan-item .cover {
+  grid-area: cover;
+}
+
+.loan-info {
+  grid-area: info;
+}
+
+.loan-item .badge {
+  grid-area: status;
+  justify-self: start;
 }
 
 .loan-title {
@@ -1092,6 +1115,7 @@ label.checkbox input {
 }
 
 .loan-dates {
+  grid-area: dates;
   display: flex;
   flex-direction: column;
   font-size: 0.85rem;
@@ -1099,6 +1123,7 @@ label.checkbox input {
 }
 
 .loan-action {
+  grid-area: action;
   text-align: right;
 }
 
@@ -1199,12 +1224,17 @@ td.empty {
 
   .loan-item {
     grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'cover info info'
+      'cover dates dates'
+      'cover status action';
+    align-items: start;
+    gap: 0.4rem 1rem;
   }
 
-  .loan-dates,
+  .loan-item .badge,
   .loan-action {
-    grid-column: 2 / -1;
-    text-align: left;
+    align-self: center;
   }
 
   .profile-grid {
@@ -1260,9 +1290,60 @@ td.empty {
     grid-template-columns: 1fr;
   }
 
+  .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .cover-md .cover-title {
+    font-size: 0.9rem;
+  }
+
+  .book-card-body {
+    padding: 0.75rem;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
   .book-detail {
     flex-direction: column;
     align-items: center;
+  }
+
+  .table-wrapper thead {
+    display: none;
+  }
+
+  .table-wrapper tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-wrapper tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .table-wrapper td {
+    padding: 0;
+    border: none;
+    font-size: 0.875rem;
+  }
+
+  .table-wrapper td:first-child,
+  .table-wrapper td.empty {
+    width: 100%;
+    font-size: inherit;
+  }
+
+  td.actions {
+    margin-left: auto;
   }
 
   .page-header {

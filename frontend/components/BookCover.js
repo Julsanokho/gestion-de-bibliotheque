@@ -9,13 +9,22 @@ const COLORS = [
   ['#8a2f5b', '#521a35'],
 ];
 
+// Les petites vignettes n'ont pas la place pour le texte : on affiche l'initiale du titre
+const SMALL_SIZES = ['xs', 'sm'];
+
 export default function BookCover({ book, size = 'md' }) {
   const [from, to] = COLORS[book.id % COLORS.length];
 
   return (
     <div className={`cover cover-${size}`} style={{ background: `linear-gradient(150deg, ${from}, ${to})` }}>
-      <span className="cover-title">{book.title}</span>
-      {size !== 'sm' && <span className="cover-author">{book.author}</span>}
+      {SMALL_SIZES.includes(size) ? (
+        <span className="cover-initial">{book.title.charAt(0)}</span>
+      ) : (
+        <>
+          <span className="cover-title">{book.title}</span>
+          <span className="cover-author">{book.author}</span>
+        </>
+      )}
     </div>
   );
 }
