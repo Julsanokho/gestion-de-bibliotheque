@@ -2,6 +2,8 @@
 
 Projet opérationnel — Master 2 IL — UN-CHK (sujet de rattrapage).
 
+Dépôt GitHub : https://github.com/Julsanokho/gestion-de-bibliotheque
+
 Application web de gestion de bibliothèque : les membres créent un compte, consultent le catalogue, empruntent et rendent des livres. L'administrateur gère le catalogue, les comptes utilisateurs et suit tous les emprunts.
 
 L'application repose sur trois microservices indépendants, chacun avec sa propre base PostgreSQL, accessibles via une API Gateway.
@@ -44,9 +46,16 @@ L'application repose sur trois microservices indépendants, chacun avec sa propr
 
 ## Démarrage
 
-Prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop/) (ou Docker Engine + Compose v2) et les ports `3000` et `8080` libres.
+Prérequis : [Docker Desktop](https://www.docker.com/products/docker-desktop/) (ou Docker Engine + Compose v2), Git, et les ports `3000` et `8080` libres.
 
-À la racine du projet :
+Récupérer le projet (ou télécharger le ZIP depuis la page GitHub : **Code → Download ZIP**) :
+
+```bash
+git clone https://github.com/Julsanokho/gestion-de-bibliotheque.git
+cd gestion-de-bibliotheque
+```
+
+Puis, à la racine du projet :
 
 ```bash
 docker compose up -d --build
@@ -254,7 +263,7 @@ docker compose down -v     # arrête et supprime les données (bases réinitiali
 ## Structure du projet
 
 ```
-gestion-de-bibliothèque/
+gestion-de-bibliotheque/
 ├── docker-compose.yml
 ├── api-gateway/          # Express : routage, vérification du JWT, droits d'accès
 │   ├── Dockerfile
