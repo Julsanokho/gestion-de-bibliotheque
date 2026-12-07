@@ -5,7 +5,7 @@ const db = require('./db');
 // Un compte déjà présent n'est jamais écrasé (un mot de passe modifié est conservé).
 const DEMO_ACCOUNTS = [
   { name: 'Bibliothécaire', email: 'souleymane.sanokho1@unchk.edu.sn', password: 'admin123', role: 'admin' },
-  { name: 'Awa Diop', email: 'sanokho@bibliotheque.sn', password: 'membre123', role: 'member' },
+  { name: 'Souleymane UNCHK', email: 'sanokho@bibliotheque.sn', password: 'membre123', role: 'member' },
 ];
 
 async function createDemoAccounts() {
