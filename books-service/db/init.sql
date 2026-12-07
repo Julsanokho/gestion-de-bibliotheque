@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS books (
+  id               SERIAL PRIMARY KEY,
+  title            VARCHAR(255) NOT NULL,
+  author           VARCHAR(255) NOT NULL,
+  category         VARCHAR(100),
+  published_year   INTEGER,
+  description      TEXT,
+  total_copies     INTEGER NOT NULL DEFAULT 1 CHECK (total_copies >= 0),
+  available_copies INTEGER NOT NULL DEFAULT 1 CHECK (available_copies >= 0),
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (available_copies <= total_copies)
+);
+
+INSERT INTO books (title, author, category, published_year, total_copies, available_copies, description) VALUES
+  ('L''Aventure ambiguë', 'Cheikh Hamidou Kane', 'Roman', 1961, 3, 3,
+   'Samba Diallo, jeune Diallobé formé à l''école coranique puis à l''école française, se retrouve déchiré entre deux cultures.'),
+  ('Une si longue lettre', 'Mariama Bâ', 'Roman', 1979, 2, 2,
+   'Ramatoulaye, veuve depuis peu, écrit à son amie Aïssatou une longue lettre sur le mariage, la polygamie et la place des femmes au Sénégal.'),
+  ('Les Bouts de bois de Dieu', 'Ousmane Sembène', 'Roman', 1960, 2, 2,
+   'La grève des cheminots de la ligne Dakar-Niger en 1947-1948, vécue par les ouvriers et surtout par leurs femmes.'),
+  ('Le monde s''effondre', 'Chinua Achebe', 'Roman', 1958, 1, 1,
+   'Okonkwo, guerrier respecté d''un village igbo, voit son monde bouleversé par l''arrivée des missionnaires et de l''administration coloniale.'),
+  ('Le Petit Prince', 'Antoine de Saint-Exupéry', 'Conte', 1943, 4, 4,
+   'Un aviateur en panne dans le désert du Sahara rencontre un petit prince venu d''une autre planète.'),
+  ('Clean Code', 'Robert C. Martin', 'Informatique', 2008, 2, 2,
+   'Principes et bonnes pratiques pour écrire un code lisible, maintenable et facile à faire évoluer.'),
+  ('Les Soleils des indépendances', 'Ahmadou Kourouma', 'Roman', 1968, 2, 2,
+   'Fama, dernier prince malinké, déchu après les indépendances, erre entre la capitale et son village natal.'),
+  ('Le Ventre de l''Atlantique', 'Fatou Diome', 'Roman', 2003, 2, 2,
+   'Depuis la France, Salie tente de dissuader son frère Madické, resté sur l''île de Niodior, de tout sacrifier pour rejoindre l''Europe.'),
+  ('Discours sur le colonialisme', 'Aimé Césaire', 'Essai', 1950, 1, 1,
+   'Un réquisitoire contre le colonialisme et les discours qui prétendaient le justifier.'),
+  ('Design Patterns', 'Erich Gamma et al.', 'Informatique', 1994, 1, 1,
+   'Le catalogue de référence des 23 patrons de conception de la programmation orientée objet.'),
+  ('Sapiens', 'Yuval Noah Harari', 'Histoire', 2011, 2, 2,
+   'Une brève histoire de l''humanité, de l''apparition d''Homo sapiens jusqu''à nos jours.');

@@ -1,0 +1,14 @@
+{
+  "name": "books-service",
+  "version": "1.0.0",
+  "description": "Microservice de gestion des livres",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
