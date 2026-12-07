@@ -1,0 +1,123 @@
+name: bibliotheque
+
+# Clé de signature des jetons, partagée par users-service (création) et api-gateway (vérification)
+x-jwt-secret: &jwt-secret bibliotheque-secret-a-changer-en-production
+
+services:
+  users-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: users_db
+      POSTGRES_USER: users_user
+      POSTGRES_PASSWORD: users_pass
+    volumes:
+      - users-data:/var/lib/postgresql/data
+      - ./users-service/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U users_user -d users_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  books-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: books_db
+      POSTGRES_USER: books_user
+      POSTGRES_PASSWORD: books_pass
+    volumes:
+      - books-data:/var/lib/postgresql/data
+      - ./books-service/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U books_user -d books_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  loans-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: loans_db
+      POSTGRES_USER: loans_user
+      POSTGRES_PASSWORD: loans_pass
+    volumes:
+      - loans-data:/var/lib/postgresql/data
+      - ./loans-service/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loans_user -d loans_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  users-service:
+    build: ./users-service
+    environment:
+      PORT: 3003
+      DB_HOST: users-db
+      DB_PORT: 5432
+      DB_NAME: users_db
+      DB_USER: users_user
+      DB_PASSWORD: users_pass
+      JWT_SECRET: *jwt-secret
+    depends_on:
+      users-db:
+        condition: service_healthy
+
+  books-service:
+    build: ./books-service
+    environment:
+      PORT: 3001
+      DB_HOST: books-db
+      DB_PORT: 5432
+      DB_NAME: books_db
+      DB_USER: books_user
+      DB_PASSWORD: books_pass
+    depends_on:
+      books-db:
+        condition: service_healthy
+
+  loans-service:
+    build: ./loans-service
+    environment:
+      PORT: 3002
+      DB_HOST: loans-db
+      DB_PORT: 5432
+      DB_NAME: loans_db
+      DB_USER: loans_user
+      DB_PASSWORD: loans_pass
+      BOOKS_SERVICE_URL: http://books-service:3001
+    depends_on:
+      loans-db:
+        condition: service_healthy
+      books-service:
+        condition: service_started
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      JWT_SECRET: *jwt-secret
+      USERS_SERVICE_URL: http://users-service:3003
+      BOOKS_SERVICE_URL: http://books-service:3001
+      LOANS_SERVICE_URL: http://loans-service:3002
+    depends_on:
+      - users-service
+      - books-service
+      - loans-service
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+
+volumes:
+  users-data:
+  books-data:
+  loans-data:
